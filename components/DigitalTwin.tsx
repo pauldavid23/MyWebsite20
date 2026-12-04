@@ -1,7 +1,7 @@
 "use client";
 
 import { useChat } from "@ai-sdk/react";
-import { ArrowUp, Sparkles, X } from "lucide-react";
+import { ArrowUp, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -20,6 +20,8 @@ export default function DigitalTwin() {
   const lastText = messages.at(-1)?.role === "assistant" && messages.at(-1)?.parts.some((p) => p.type === "text" && p.text);
   const asked = messages.flatMap((m) => (m.role === "user" ? m.parts.map((p) => (p.type === "text" ? p.text : "")) : []));
   const remaining = suggestions.filter((s) => !asked.includes(s));
+  // Keep greeting the visitor until they actually send a message.
+  const greet = !open && messages.length === 0;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -127,14 +129,34 @@ export default function DigitalTwin() {
         </div>
       )}
 
-      <button
-        onClick={() => setOpen(!open)}
-        aria-label={open ? "Close chat" : "Chat with my Digital Twin"}
-        className="fixed right-6 bottom-6 z-50 flex items-center gap-2 rounded-full bg-sky-500 py-3 pr-5 pl-4 font-medium text-white shadow-lg shadow-sky-500/30 transition hover:-translate-y-0.5 hover:bg-sky-400"
-      >
-        {open ? <X className="size-5" /> : <Sparkles className="size-5" />}
-        <span className="text-sm">{open ? "Close" : "Ask my Digital Twin"}</span>
-      </button>
+      <div className="fixed right-6 bottom-6 z-50 flex items-end gap-3">
+        {greet && (
+          <button
+            onClick={() => setOpen(true)}
+            className="mb-2 hidden max-w-56 rounded-2xl rounded-br-sm bg-white px-4 py-2.5 text-left text-sm text-ink shadow-xl motion-safe:animate-[fade-up_0.4s_ease-out_1s_both] sm:block"
+          >
+            Hi! I&apos;m Paul 👋 Ask me anything about my career.
+          </button>
+        )}
+        <button
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close chat" : "Chat with my Digital Twin"}
+          className="relative size-16 rounded-full shadow-xl shadow-black/40 ring-2 ring-sky-400 transition hover:-translate-y-0.5"
+        >
+          {open ? (
+            <span className="flex size-full items-center justify-center rounded-full bg-sky-500 text-white">
+              <X className="size-6" />
+            </span>
+          ) : (
+            <Image src="/profile.jpg" alt="" width={64} height={64} className="size-full rounded-full object-cover" />
+          )}
+          {greet && (
+            <span className="absolute -top-1 -right-1 flex size-5 items-center justify-center rounded-full bg-red-500 text-[11px] font-bold text-white ring-2 ring-[#0f2236]">
+              1
+            </span>
+          )}
+        </button>
+      </div>
     </>
   );
 }

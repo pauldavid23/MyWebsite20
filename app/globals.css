@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant short (@media (max-height: 820px));
+
 @theme {
   --color-ink: #0b1a2a;
   --color-accent: #0ea5e9;
@@ -36,6 +38,13 @@ body {
   }
   100% {
     background-color: #221933;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
   }
 }
 

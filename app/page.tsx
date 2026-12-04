@@ -38,22 +38,25 @@ function Sidebar() {
   return (
     <aside className="relative overflow-hidden border-white/10 bg-ink text-slate-300 lg:fixed lg:inset-y-0 lg:left-0 lg:w-[400px] lg:border-r">
       <div className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-accent/20 blur-3xl" />
-      <div className="relative flex h-full flex-col px-8 py-12 lg:overflow-y-auto lg:px-10 lg:py-10">
-        <Image
-          src="/profile.jpg"
-          alt={`Portrait of ${profile.name}`}
-          width={608}
-          height={608}
-          preload
-          className="size-40 rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:size-40"
-        />
-
-        <h1 className="mt-7 text-4xl font-semibold tracking-tight text-white">{profile.name}</h1>
-        <p className="mt-2 text-lg font-medium text-sky-300">{profile.title}</p>
-        <p className="mt-1 text-sm text-slate-400">{profile.company}</p>
+      <div className="relative flex h-full flex-col px-8 py-12 [scrollbar-width:none] lg:overflow-y-auto lg:px-10 lg:py-10 lg:short:py-8">
+        <div className="flex flex-col lg:short:flex-row lg:short:items-center lg:short:gap-5">
+          <Image
+            src="/profile.jpg"
+            alt={`Portrait of ${profile.name}`}
+            width={608}
+            height={608}
+            preload
+            className="size-40 shrink-0 rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:short:size-24"
+          />
+          <div>
+            <h1 className="mt-7 text-4xl font-semibold tracking-tight text-white lg:short:mt-0 lg:short:text-3xl">{profile.name}</h1>
+            <p className="mt-2 text-lg font-medium text-sky-300 lg:short:mt-1 lg:short:text-base">{profile.title}</p>
+            <p className="mt-1 text-sm text-slate-400">{profile.company}</p>
+          </div>
+        </div>
         <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">{profile.tagline}</p>
 
-        <nav className="mt-9 hidden lg:block" aria-label="Sections">
+        <nav className="mt-9 hidden lg:block lg:short:mt-7" aria-label="Sections">
           <ul className="space-y-2.5">
             {nav.map((item) => (
               <li key={item}>
@@ -69,7 +72,7 @@ function Sidebar() {
           </ul>
         </nav>
 
-        <div className="mt-10 space-y-5 lg:mt-auto lg:pt-10">
+        <div className="mt-10 space-y-5 lg:mt-auto lg:pt-10 lg:short:pt-8">
           <a
             href={profile.resume}
             download
