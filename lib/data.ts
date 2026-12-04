@@ -9,16 +9,16 @@ export const profile = {
   tagline:
     "I automate, maintain and ship production workloads across AWS and GCP, keeping critical enterprise systems reliable.",
   summary: [
-    "I'm an L3 Executive Java DevOps Engineer at Macquarie Group with more than five years of DevOps experience managing, maintaining and automating AWS and GCP cloud environments, Linux systems and Oracle WebLogic servers.",
-    "Day to day I orchestrate production deployments across multiple teams, lead data, database and application migrations, and mentor junior engineers in debugging, querying and releasing to production.",
+    "I'm an Executive DevOps Engineer (L3) at Macquarie Group with more than five years of DevOps experience managing, maintaining and automating AWS, Azure and GCP cloud environments, Linux systems and Oracle middleware servers.",
+    "Today I lead GitHub and CyberArk vault migrations across 10 applications, remediate vulnerabilities every sprint and manage production data at scale. Before that I ran weekly production releases and led application migrations across multiple teams.",
   ],
 };
 
 export const stats = [
   { value: "5+", label: "Years in DevOps" },
   { value: "600+", label: "Servers automated" },
-  { value: "3–5", label: "Production releases weekly" },
-  { value: "4", label: "Teams coordinated" },
+  { value: "10", label: "Apps in migrations I lead" },
+  { value: "1.8M", label: "Production files disposed yearly" },
 ];
 
 export const experience = [
@@ -27,22 +27,23 @@ export const experience = [
     period: "Jan 2023 — Present",
     roles: [
       {
-        title: "L3 — Executive Java DevOps Engineer",
+        title: "Executive DevOps Engineer (L3)",
         period: "May 2026 — Present",
         location: "Manila, Philippines",
         points: [
-          "Point of contact for four teams, orchestrating 3–5 weekly production deployments, SQL queries and bug fixes.",
-          "Guides junior teammates across queries, account provisioning and alert monitoring.",
+          "Executes 3–4 vulnerability remediations every sprint.",
+          "Leads the GitHub migration and CyberArk vault migration across 10 applications.",
+          "Disposes of 1.8 million production files in SQL databases annually.",
         ],
       },
       {
-        title: "L2 — Senior Associate Java DevOps Engineer",
+        title: "Senior Associate Java DevOps Engineer (L2)",
         period: "Jan 2023 — May 2026",
-        location: "National Capital Region, Philippines",
+        location: "Manila, Philippines",
         points: [
           "Resolved 3–4 production JIRA tickets weekly involving critical documents and applications.",
           "Performed 2–3 weekly production releases to upgrade, automate and maintain production environments.",
-          "Led data, database and application migrations across 3–4 teams in multiple divisions.",
+          "Led production application migrations across 3–4 teams in multiple divisions.",
         ],
       },
     ],
@@ -54,11 +55,10 @@ export const experience = [
       {
         title: "Cloud Enterprise Architect Analyst",
         period: "Mar 2021 — Jan 2023",
-        location: "Philippines",
+        location: "Manila, Philippines",
         points: [
-          "Built a Jenkins pipeline that automated stop/start of 600+ Oracle WebLogic servers.",
-          "Patched 10–20 servers per week, delivering JDK upgrades, TLS upgrades and certificate renewals.",
-          "Deployed Ansible playbooks that traced vulnerabilities across 70+ production and non-production servers for a multinational client.",
+          "Performed system patching and security checks on 10–20 AWS and Azure servers per week.",
+          "Created automation pipelines covering more than 600 Oracle Fusion Middleware servers.",
         ],
       },
     ],
@@ -79,15 +79,14 @@ export const projects = [
 
 export const skills = [
   { group: "Cloud", items: ["Amazon Web Services", "Google Cloud", "Microsoft Azure"] },
-  { group: "Automation & CI/CD", items: ["Terraform", "Jenkins", "Ansible", "Release orchestration"] },
-  { group: "Platforms", items: ["Linux", "Oracle WebLogic", "Sumo Logic", "JDK & TLS patching", "Certificate management"] },
-  { group: "Engineering", items: ["Java", "SQL", "Migrations", "Production support"] },
+  { group: "DevOps & CI/CD", items: ["Terraform", "Kubernetes", "Jenkins", "GitHub Actions", "GitHub", "Bitbucket"] },
+  { group: "Programming & Scripting", items: ["Python", "Java", "SQL", "Bash"] },
+  { group: "Platforms & Security", items: ["Linux", "Oracle Fusion Middleware", "CyberArk", "Sumo Logic"] },
 ];
 
 export const education = [
-  { school: "University of London", degree: "BSc Computer Science", period: "2023 — 2028" },
-  { school: "Caltech", degree: "Postgraduate Program, Software Engineering", period: "2021 — 2022" },
-  { school: "University of Santo Tomas", degree: "Bachelor's degree, Journalism", period: "2014 — 2019" },
+  { school: "University of London", degree: "Bachelor of Science in Computer Science", period: "2023 — Present" },
+  { school: "California Institute of Technology (Caltech)", degree: "Postgraduate Program in DevOps", period: "2021 — 2022" },
 ];
 
 export const certifications = [
@@ -133,7 +132,9 @@ export const certifications = [
     year: "2021",
     file: "/certificates/aws-solutions-architect-associate.png",
   },
-  { name: "Box Certified Professional", issuer: "Box", logo: "/logos/box.svg", year: "2021" },
+  { name: "AWS Certified Cloud Practitioner", issuer: "Amazon Web Services", logo: "/logos/aws.svg" },
+  { name: "Cloud Digital Leader", issuer: "Google Cloud", logo: "/logos/googlecloud.svg" },
+  { name: "Certified Entry-Level Python Programmer", issuer: "Python Institute", logo: "/logos/python.svg" },
 ];
 
 export const languages = [

@@ -38,23 +38,23 @@ function Sidebar() {
   return (
     <aside className="relative overflow-hidden border-white/10 bg-ink text-slate-300 lg:fixed lg:inset-y-0 lg:left-0 lg:w-[400px] lg:border-r">
       <div className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-accent/20 blur-3xl" />
-      <div className="relative flex h-full flex-col px-8 py-12 lg:px-10 lg:py-14">
+      <div className="relative flex h-full flex-col px-8 py-12 lg:overflow-y-auto lg:px-10 lg:py-10">
         <Image
           src="/profile.jpg"
           alt={`Portrait of ${profile.name}`}
           width={608}
           height={608}
           preload
-          className="size-40 rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:size-52"
+          className="size-40 rounded-2xl object-cover shadow-2xl ring-1 ring-white/15 lg:size-40"
         />
 
-        <h1 className="mt-8 text-4xl font-semibold tracking-tight text-white">{profile.name}</h1>
+        <h1 className="mt-7 text-4xl font-semibold tracking-tight text-white">{profile.name}</h1>
         <p className="mt-2 text-lg font-medium text-sky-300">{profile.title}</p>
         <p className="mt-1 text-sm text-slate-400">{profile.company}</p>
         <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">{profile.tagline}</p>
 
-        <nav className="mt-10 hidden lg:block" aria-label="Sections">
-          <ul className="space-y-3">
+        <nav className="mt-9 hidden lg:block" aria-label="Sections">
+          <ul className="space-y-2.5">
             {nav.map((item) => (
               <li key={item}>
                 <a
@@ -69,11 +69,11 @@ function Sidebar() {
           </ul>
         </nav>
 
-        <div className="mt-10 space-y-4 lg:mt-auto">
+        <div className="mt-10 space-y-5 lg:mt-auto lg:pt-10">
           <a
             href={profile.resume}
             download
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink shadow-lg transition hover:bg-sky-100 sm:w-auto lg:w-full"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-ink shadow-lg transition hover:bg-sky-100"
           >
             <Download className="size-4" />
             Download Resume
@@ -234,7 +234,8 @@ export default function Home() {
                     <div className="flex-1">
                       <h3 className="leading-snug font-medium text-white">{c.name}</h3>
                       <p className="mt-1 text-sm text-slate-400">
-                        {c.issuer} · {c.year}
+                        {c.issuer}
+                        {c.year && ` · ${c.year}`}
                       </p>
                     </div>
                     {c.file && (

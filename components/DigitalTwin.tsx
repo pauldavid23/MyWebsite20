@@ -18,6 +18,8 @@ export default function DigitalTwin() {
   const bottomRef = useRef<HTMLDivElement>(null);
   const busy = status === "submitted" || status === "streaming";
   const lastText = messages.at(-1)?.role === "assistant" && messages.at(-1)?.parts.some((p) => p.type === "text" && p.text);
+  const asked = messages.flatMap((m) => (m.role === "user" ? m.parts.map((p) => (p.type === "text" ? p.text : "")) : []));
+  const remaining = suggestions.filter((s) => !asked.includes(s));
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -56,20 +58,6 @@ export default function DigitalTwin() {
               Hi! I&apos;m Paul&apos;s AI twin. Ask me anything about my experience, skills or certifications.
             </p>
 
-            {messages.length === 0 && (
-              <div className="flex flex-col items-start gap-2">
-                {suggestions.map((s) => (
-                  <button
-                    key={s}
-                    onClick={() => send(s)}
-                    className="rounded-full border border-sky-400/30 px-3.5 py-1.5 text-left text-xs text-sky-300 transition hover:bg-sky-400/10"
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-            )}
-
             {messages.map((m) => {
               const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
               if (!text) return null;
@@ -91,6 +79,20 @@ export default function DigitalTwin() {
               <div className="flex w-fit gap-1 rounded-2xl rounded-tl-sm bg-white/[0.06] px-4 py-3.5">
                 {[0, 150, 300].map((d) => (
                   <span key={d} className="size-1.5 animate-bounce rounded-full bg-slate-400" style={{ animationDelay: `${d}ms` }} />
+                ))}
+              </div>
+            )}
+
+            {!busy && remaining.length > 0 && (
+              <div className="flex flex-col items-start gap-2">
+                {remaining.map((s) => (
+                  <button
+                    key={s}
+                    onClick={() => send(s)}
+                    className="rounded-full border border-sky-400/30 px-3.5 py-1.5 text-left text-xs text-sky-300 transition hover:bg-sky-400/10"
+                  >
+                    {s}
+                  </button>
                 ))}
               </div>
             )}
