@@ -1,4 +1,5 @@
 import Image from "next/image";
+import DigitalTwin from "@/components/DigitalTwin";
 import { ArrowUpRight, Download, GraduationCap, Mail, MapPin } from "lucide-react";
 import {
   certifications,
@@ -287,6 +288,7 @@ export default function Home() {
           </footer>
         </div>
       </main>
+      <DigitalTwin />
     </>
   );
 }
