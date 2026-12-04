@@ -87,6 +87,7 @@ export const skills = [
 export const education = [
   { school: "University of London", degree: "Bachelor of Science in Computer Science", period: "2023 — Present" },
   { school: "California Institute of Technology (Caltech)", degree: "Postgraduate Program in DevOps", period: "2021 — 2022" },
+  { school: "University of Santo Tomas", degree: "Bachelor of Arts in Journalism", period: "2014 — 2019" },
 ];
 
 export const certifications = [
