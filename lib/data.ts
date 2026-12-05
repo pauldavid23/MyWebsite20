@@ -5,6 +5,7 @@ export const profile = {
   location: "Metro Manila, Philippines",
   email: "paul.david.gelario@gmail.com",
   linkedin: "https://www.linkedin.com/in/pauldavidgelario",
+  github: "https://github.com/pauldavid23",
   resume: "/Paul-Gelario-DevOps-Resume.pdf",
   tagline:
     "I automate, maintain and ship production workloads across AWS and GCP, keeping critical enterprise systems reliable.",
@@ -71,8 +72,7 @@ export const projects = [
     description:
       "A polished drag-and-drop Kanban board with inline column renaming, card management and full keyboard accessibility, covered by unit and end-to-end tests.",
     image: "/projects/kanban.png",
-    // Replace with the deployed URL once the Kanban app is hosted.
-    url: "http://localhost:3001",
+    url: "https://kanban.pauldavidgelario.com",
     tags: ["Next.js 16", "React 19", "Tailwind CSS 4", "dnd-kit", "Vitest", "Playwright"],
   },
 ];

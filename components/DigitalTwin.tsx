@@ -55,7 +55,7 @@ export default function DigitalTwin() {
             </button>
           </header>
 
-          <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 text-sm leading-relaxed">
+          <div className="flex-1 space-y-4 overflow-y-auto px-5 py-5 text-sm leading-relaxed [scrollbar-color:rgb(255_255_255/0.15)_transparent] [scrollbar-width:thin]">
             <p className="max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-4 py-2.5 text-slate-200">
               Hi! I&apos;m Paul&apos;s AI twin. Ask me anything about my experience, skills or certifications.
             </p>
@@ -68,8 +68,8 @@ export default function DigitalTwin() {
                   key={m.id}
                   className={
                     m.role === "user"
-                      ? "ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-sky-500 px-4 py-2.5 whitespace-pre-wrap text-white"
-                      : "max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-4 py-2.5 whitespace-pre-wrap text-slate-200"
+                      ? "ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-sky-500 px-4 py-2.5 break-words whitespace-pre-wrap text-white"
+                      : "max-w-[85%] rounded-2xl rounded-tl-sm bg-white/[0.06] px-4 py-2.5 break-words whitespace-pre-wrap text-slate-200"
                   }
                 >
                   {text}
