@@ -10,7 +10,7 @@ export const profile = {
   tagline:
     "I automate, maintain and ship production workloads across AWS and GCP, keeping critical enterprise systems reliable.",
   summary: [
-    "I'm an Executive DevOps Engineer (L3) at Macquarie Group with more than five years of DevOps experience managing, maintaining and automating AWS, Azure and GCP cloud environments, Linux systems and Oracle middleware servers.",
+    "I'm an Executive DevOps Engineer (L3) at Macquarie Group with more than five years of DevOps experience. At Macquarie I manage, maintain and automate AWS and GCP cloud environments. Before that, at Accenture, I patched and secured AWS and Azure servers and automated Oracle Fusion Middleware at scale.",
     "Today I lead GitHub and CyberArk vault migrations across 10 applications, remediate vulnerabilities every sprint and manage production data at scale. Before that I ran weekly production releases and led application migrations across multiple teams.",
   ],
 };
