@@ -68,6 +68,14 @@ export const experience = [
 
 export const projects = [
   {
+    title: "Kanban with AI chat",
+    description:
+      "A full-stack Kanban board with a built-in AI assistant. Sign in, drag and edit cards, and rename columns, with every change saved to a database. Or just ask in the chat: the assistant answers questions about the board and creates, edits, moves or deletes cards for you. Packaged in Docker, covered by unit and end-to-end tests, and hosted on Azure.",
+    image: "/projects/kanban-ai.png",
+    url: "https://kanban-ai.pauldavidgelario.com",
+    tags: ["Next.js 16", "Python", "FastAPI", "SQLite", "OpenRouter AI", "Docker", "Azure Container Apps", "Playwright"],
+  },
+  {
     title: "Kanban Project Manager",
     description:
       "A polished drag-and-drop Kanban board with inline column renaming, card management and full keyboard accessibility, covered by unit and end-to-end tests.",
