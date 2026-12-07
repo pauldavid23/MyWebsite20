@@ -25,6 +25,7 @@ export const stats = [
 export const experience = [
   {
     company: "Macquarie Group",
+    logo: "/logos/macquarie.jpg",
     period: "Jan 2023 — Present",
     roles: [
       {
@@ -51,6 +52,7 @@ export const experience = [
   },
   {
     company: "Accenture",
+    logo: "/logos/accenture.jpg",
     period: "Mar 2021 — Jan 2023",
     roles: [
       {

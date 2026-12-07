@@ -160,9 +160,18 @@ export default function Home() {
             <ol className="space-y-12">
               {experience.map((job) => (
                 <li key={job.company}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="text-xl font-semibold text-white">{job.company}</h3>
-                    <span className="font-mono text-xs text-slate-400">{job.period}</span>
+                  <div className="flex items-center gap-4">
+                    <Image
+                      src={job.logo}
+                      alt={`${job.company} logo`}
+                      width={64}
+                      height={64}
+                      className="size-16 shrink-0 rounded-lg border border-white/10"
+                    />
+                    <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+                      <h3 className="text-xl font-semibold text-white">{job.company}</h3>
+                      <span className="font-mono text-xs text-slate-400">{job.period}</span>
+                    </div>
                   </div>
                   <ol className="mt-5 space-y-8 border-l border-white/15 pl-6">
                     {job.roles.map((role) => (
